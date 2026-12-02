@@ -6,6 +6,15 @@
     <title>Document</title>
   </head>
   <body>
-    <form action="SEND"></form>
+    <form action="SUBMIT" id="new-book-form">
+      <label for="title">Name:</label>
+      <input type="text" id="title" name="title" required />
+      <label for="author">Author:</label>
+      <input type="text" id="author" name="author" required />
+
+      <button type="submit" id="new-book">Submit new book</button>
+    </form>
+    <ul id="book-ui"></ul>
   </body>
+  <script src="main.js"></script>
 </html>
