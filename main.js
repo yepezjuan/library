@@ -3,9 +3,6 @@ const myBooks = [];
 const bookUI = document.getElementById("book-ui");
 const submitNewBook = document.getElementById("new-book-form");
 
-addBookToLibrary("harry potter ", "me");
-addBookToLibrary("statefarm", "jake");
-
 function makeBook(title, author) {
   this.author = author;
   this.title = title;
@@ -25,8 +22,13 @@ function displayBooks() {
     li.textContent = book.title;
     let dltBtn = document.createElement("button");
     dltBtn.textContent = "DELETE";
+
+    dltBtn.addEventListener("click", () => {
+      li.remove(); // Removes the <li> and its button from the DOM
+      myBooks.find(li);
+    });
     li.appendChild(dltBtn);
-    div.appendChild(li);
+    bookUI.appendChild(li);
   }
   bookUI.append(div);
 }
